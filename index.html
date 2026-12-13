@@ -384,6 +384,28 @@ footer{background:#0b0e11;color:#8b96a1;padding:26px 0;font-size:14px;text-align
 <div><img src="assets2/fac-container.jpg" alt="Container loading"><p><b>Container loading</b><br>FCL & LCL sea freight supported.</p></div>
 <div><img src="assets2/workshop-line.jpg" alt="Workshop"><p><b>Production line</b><br>Test-run video sent before shipment.</p></div>
 </div></div></section>
+<section id="reviews" style="background:#f7f3ec"><div class="wrap" style="text-align:center">
+<p style="color:#e86a17;font-weight:700">— HAPPY CUSTOMERS</p>
+<h2 style="color:#1d4e6b">Trusted by Workshops Worldwide</h2>
+<div id="reviewCard" style="background:#fff;border-radius:20px;padding:36px;max-width:760px;margin:24px auto;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.06)">
+<div style="color:#f59e0b;font-size:22px;letter-spacing:6px">★★★★★</div>
+<p id="reviewText" style="font-size:19px;line-height:1.7"></p>
+<hr style="border:none;border-top:1px solid #e5e9ee">
+<p id="reviewWho" style="color:#1d4e6b;font-weight:800;margin:0"></p>
+<p id="reviewWhere" style="color:#667;margin:4px 0 0"></p></div>
+<button onclick="moveReview(-1)" style="width:48px;height:48px;border-radius:50%;border:2px solid #1d4e6b;background:#fff;cursor:pointer">‹</button>
+<span id="reviewDots" style="margin:0 14px;color:#cbb"></span>
+<button onclick="moveReview(1)" style="width:48px;height:48px;border-radius:50%;border:2px solid #1d4e6b;background:#fff;cursor:pointer">›</button>
+</div></section>
+<script>
+var REVIEWS=[
+["The TH32-10 punches and cuts angle steel all day without slowing down. It replaced three single-purpose machines in our workshop.","Metal Fabrication Workshop","Colombia"],
+["Custom dies were made exactly to our drawing. Test video before shipment gave us full confidence.","Steel Structure Company","Mexico"],
+["Strong machine, clear English manual, and fast replies on WhatsApp whenever we had questions.","Industrial Maintenance Team","Peru"],
+["Good price for this cutting force. Packing was solid and the machine arrived ready to work.","Construction Steel Supplier","Brazil"]];
+var ri=0;function showReview(){document.getElementById('reviewText').textContent=REVIEWS[ri][0];document.getElementById('reviewWho').textContent=REVIEWS[ri][1];document.getElementById('reviewWhere').textContent=REVIEWS[ri][2];document.getElementById('reviewDots').textContent=REVIEWS.map(function(_,i){return i===ri?'●':'○';}).join(' ');}
+function moveReview(d){ri=(ri+d+REVIEWS.length)%REVIEWS.length;showReview();}showReview();setInterval(function(){moveReview(1);},6000);
+</script>
 <section class="inquiry" id="inquiry">
   <div class="wrap">
     <h2>Request a Quotation</h2>
