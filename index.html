@@ -119,7 +119,7 @@ footer{background:#0b0e11;color:#8b96a1;padding:26px 0;font-size:14px;text-align
       <a href="#faq">FAQ</a>
       <a href="#inquiry">Get Quote</a>
     </nav>
-    <a class="btn wa" href="https://wa.me/8613755446090" target="_blank" rel="noopener">WhatsApp Us</a>
+    <span style="margin-right:10px"><button onclick="setLang('en')" style="background:none;border:1px solid #555;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer">EN</button> <button onclick="setLang('es')" style="background:none;border:1px solid #555;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer">ES</button> <button onclick="setLang('pt')" style="background:none;border:1px solid #555;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer">PT</button></span><a class="btn wa" href="https://wa.me/8613755446090" target="_blank" rel="noopener">WhatsApp Us</a>
   </div>
 </header>
 
@@ -356,6 +356,33 @@ footer{background:#0b0e11;color:#8b96a1;padding:26px 0;font-size:14px;text-align
 </section>
 
 
+<section id="tools"><div class="wrap">
+<h2 data-i18n="tools">Freight Estimator & Model Selector</h2>
+<p class="sub" data-i18n="toolsSub">Estimate your landed cost and find the right model in seconds.</p>
+<div class="two">
+<div style="background:#fff;border:1px solid #e5e9ee;border-radius:18px;padding:24px">
+<h3 data-i18n="freight">Freight Estimator (CIF)</h3>
+<label>Model</label><select id="fmodel" style="width:100%;padding:10px;margin:6px 0 12px"><option value="1800">TH32-8 — USD 1,800</option><option value="2400">TH32-10 — USD 2,400</option><option value="3000">TH32-12 — USD 3,000</option><option value="3800">TH32-14 — USD 3,800</option></select>
+<label>Destination region</label><select id="fregion" style="width:100%;padding:10px;margin:6px 0 12px"><option value="350">Latin America (main ports) +USD 350</option><option value="400">Middle East / Africa +USD 400</option><option value="300">Southeast Asia +USD 300</option><option value="450">Europe / North America +USD 450</option></select>
+<button class="btn wa" onclick="calcFreight()">Calculate CIF</button>
+<p id="fresult" style="font-weight:700;margin-top:14px"></p>
+<p style="color:#888;font-size:13px">Estimate only. Final freight confirmed by destination port.</p></div>
+<div style="background:#fff;border:1px solid #e5e9ee;border-radius:18px;padding:24px">
+<h3 data-i18n="selector">Which Model Do I Need?</h3>
+<label>Max material thickness (mm)</label><input id="sthick" type="number" value="10" style="width:100%;padding:10px;margin:6px 0 12px;box-sizing:border-box">
+<label>Material</label><select id="smat" style="width:100%;padding:10px;margin:6px 0 12px"><option value="1">Angle / flat bar / plate</option><option value="1.3">Channel / I-beam (heavier)</option></select>
+<button class="btn wa" onclick="pickModel()">Recommend Model</button>
+<p id="sresult" style="font-weight:700;margin-top:14px"></p></div>
+</div></div></section>
+<section id="cases"><div class="wrap">
+<h2 data-i18n="cases">Customer Cases & Shipments</h2>
+<p class="sub">Machines shipped to workshops in Latin America, Middle East, Africa and Southeast Asia.</p>
+<div class="stations">
+<div><img src="assets2/customers.jpg" alt="Customers"><p><b>Customer visits</b><br>Buyers test machines in our workshop.</p></div>
+<div><img src="assets2/packing.jpg" alt="Packing"><p><b>Export packing</b><br>Fumigated wooden crate, vacuum anti-rust.</p></div>
+<div><img src="assets2/fac-container.jpg" alt="Container loading"><p><b>Container loading</b><br>FCL & LCL sea freight supported.</p></div>
+<div><img src="assets2/workshop-line.jpg" alt="Workshop"><p><b>Production line</b><br>Test-run video sent before shipment.</p></div>
+</div></div></section>
 <section class="inquiry" id="inquiry">
   <div class="wrap">
     <h2>Request a Quotation</h2>
@@ -426,8 +453,14 @@ document.getElementById('quoteForm').addEventListener('submit', function(e){
   if (v('qport')) lines.push('Destination port/city: ' + v('qport'));
   if (v('qmaterial')) lines.push('Material & max thickness: ' + v('qmaterial'));
   if (v('qmsg')) lines.push('Message: ' + v('qmsg'));
-  window.open('https://wa.me/8613755446090?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  window.open('https://wa.me/8613755446090?text=' + encodeURIComponent(lines.join('\n')), '_blank'); var a=document.createElement('a');a.href='mailto:xunjie528@gmail.com?subject='+encodeURIComponent('TH32 Inquiry - '+v('qname')+' ('+v('qcountry')+')')+'&body='+encodeURIComponent(lines.join('\n'));a.click();
 });
+</script>
+<script>
+function calcFreight(){var m=+document.getElementById('fmodel').value,f=+document.getElementById('fregion').value;document.getElementById('fresult').textContent='Estimated CIF total: USD '+(m+f).toLocaleString()+'  (machine USD '+m.toLocaleString()+' + freight USD '+f+') · 30% deposit: USD '+Math.round((m+f)*0.3).toLocaleString();}
+function pickModel(){var t=+document.getElementById('sthick').value*(+document.getElementById('smat').value);var r=t<=8?'TH32-8 (360 kN) — USD 1,800':t<=12?'TH32-10 (500 kN) — USD 2,400':t<=16?'TH32-12 (900 kN) — USD 3,000':'TH32-14 (1350 kN) — USD 3,800';document.getElementById('sresult').textContent='Recommended: '+r;}
+var I18N={es:{tools:'Calculadora de flete y selector de modelo',toolsSub:'Estime su costo total y encuentre el modelo ideal.',freight:'Calculadora de flete (CIF)',selector:'¿Qué modelo necesito?',cases:'Casos de clientes y envíos'},pt:{tools:'Calculadora de frete e seletor de modelo',toolsSub:'Estime o custo total e encontre o modelo ideal.',freight:'Calculadora de frete (CIF)',selector:'Qual modelo eu preciso?',cases:'Casos de clientes e envios'},en:{tools:'Freight Estimator & Model Selector',toolsSub:'Estimate your landed cost and find the right model in seconds.',freight:'Freight Estimator (CIF)',selector:'Which Model Do I Need?',cases:'Customer Cases & Shipments'}};
+function setLang(l){document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');if(I18N[l]&&I18N[l][k])e.textContent=I18N[l][k];});localStorage.setItem('lang',l);alert(l==='es'?'Idioma: Español (secciones principales). Escríbanos por WhatsApp en español.':l==='pt'?'Idioma: Português (seções principais). Fale conosco no WhatsApp.':'Language: English');}
 </script>
 </body>
 </html>
