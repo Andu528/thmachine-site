@@ -442,12 +442,20 @@ function moveReview(d){ri=(ri+d+REVIEWS.length)%REVIEWS.length;showReview();}sho
       <img src="assets2/certs.jpg" style="width:100%;height:420px;object-fit:contain;background:#f3f4f6;border-radius:14px" alt="Taihang Machinery certificates — ISO 9001, CE and SGS">
     </div>
     <div style="max-width:720px;margin:24px auto 0;text-align:center">
-      <div style="display:flex;gap:16px;align-items:stretch;text-align:left">
-        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-          <h3 style="margin:0 0 6px">CE Certificate</h3>
-          <p style="color:var(--mut);font-size:13px;line-height:1.5;margin:0">Attestation of Compliance for multi-functional punching and shearing machines — TH32-8, TH32-10, TH32-12, TH34-14, TH34-16.<br>Ref. No. TTC-25-2407/08/01<br>Valid until 24.07.2030<br><span style="font-size:12px">Tap the certificate to enlarge</span></p>
+      <style>
+        .ce-row{display:flex;gap:14px;align-items:stretch;text-align:left;height:190px}
+        .ce-text{flex:1;min-width:0;height:190px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;background:#f8fafc;border:1px solid #e5e9ee;border-radius:12px}
+        .ce-text h3{font-size:18px;line-height:1.2;margin:0 0 4px}
+        .ce-text p{color:var(--mut);font-size:12.5px;line-height:1.45;margin:0}
+        .ce-row .ce-img{flex:0 0 auto;width:auto;height:190px!important;object-fit:contain;background:#f3f4f6;border:1px solid #e5e9ee;border-radius:12px;box-sizing:border-box;cursor:zoom-in}
+        @media(max-width:360px){.ce-row{height:196px;gap:10px}.ce-text{height:196px;padding:8px 10px}.ce-text h3{font-size:16px}.ce-text p{font-size:11.5px;line-height:1.35}.ce-row .ce-img{width:118px;height:196px!important}}
+      </style>
+      <div class="ce-row">
+        <div class="ce-text">
+          <h3>CE Certificate</h3>
+          <p>Attestation of Compliance for multi-functional punching and shearing machines — TH32-8, TH32-10, TH32-12, TH34-14, TH34-16.<br>Ref. No. TTC-25-2407/08/01<br>Valid until 24.07.2030<br><span style="font-size:12px">Tap the certificate to enlarge</span></p>
         </div>
-        <img src="assets2/ce-certificate.jpg" style="width:42%;max-width:220px;height:100%;object-fit:contain;background:#f3f4f6;border:1px solid #e5e9ee;border-radius:12px;box-sizing:border-box;cursor:zoom-in" alt="CE Attestation of Compliance TTC-25-2407/08/01 — Hebei Taihang Machinery, valid until 24.07.2030" title="Tap to enlarge" loading="lazy">
+        <img class="ce-img" src="assets2/ce-certificate.jpg" alt="CE Attestation of Compliance TTC-25-2407/08/01 — Hebei Taihang Machinery, valid until 24.07.2030" title="Tap to enlarge" loading="lazy">
       </div>
     </div>
   </div>
