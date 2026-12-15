@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /index-v5-backup.html
+Disallow: /thmachine-site/index-v5-backup.html
+
+
+
+
