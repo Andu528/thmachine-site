@@ -558,6 +558,7 @@ document.getElementById('quoteForm').addEventListener('submit', function(e){
   if (v('qport')) lines.push('Destination port/city: ' + v('qport'));
   if (v('qmaterial')) lines.push('Material & max thickness: ' + v('qmaterial'));
   if (v('qmsg')) lines.push('Message: ' + v('qmsg'));
+  if (window.fbq) fbq('track', 'Lead', {content_name: 'quote_form'});
   window.open('https://wa.me/8613755446090?text=' + encodeURIComponent(lines.join('\n')), '_blank'); var a=document.createElement('a');a.href='mailto:xunjie528@gmail.com?subject='+encodeURIComponent('TH32 Inquiry - '+v('qname')+' ('+v('qcountry')+')')+'&body='+encodeURIComponent(lines.join('\n'));a.click();
 });
 </script>
